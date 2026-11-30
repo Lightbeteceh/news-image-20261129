@@ -161,8 +161,9 @@ def art_spain(d, x, y, w, h):
     fx, fy, fw = x + w - 96, y + 8, 88
     for i, col in enumerate([(198, 12, 48), (255, 196, 0), (198, 12, 48)]):
         d.rectangle([fx, fy + i * 12, fx + fw, fy + (i + 1) * 12], fill=col)
-    # Ballot box with a paper slip going in.
-    bx, by, bw, bh = x + 12, y + 52, 110, 52
+    # Ballot box with a paper slip going in. Box bottom y+96 stays
+    # 4px inside the 100px illustration box (was y+104, bled through).
+    bx, by, bw, bh = x + 12, y + 52, 110, 44
     d.rectangle([bx, by, bx + bw, by + bh], fill=BLUE, outline=INK, width=2)
     d.rectangle([bx + 30, by - 4, bx + 80, by + 2], fill=INK)
     d.polygon([(bx + 38, by - 34), (bx + 66, by - 34), (bx + 72, by - 4),
