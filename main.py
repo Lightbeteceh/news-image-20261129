@@ -171,13 +171,14 @@ def art_spain(d, x, y, w, h):
                (bx + 44, by - 4)], fill=(255, 255, 255), outline=INK)
     d.text((bx + 14, by + 16), "VOTA", font=_F["sans_b"](16),
            fill=(255, 255, 255))
-    # Poll bars: PP 32, PSOE 31, VOX 17.
-    labels = [("PP 32", 32, RED), ("PSOE 31", 31, BLUE), ("VOX 17", 17, GOLD)]
+    # Seat bars: PP 134, PSOE 116, VOX 52 (final results, not polls).
+    # Rows at y+48/66/84 so the lowest label clears the ballot box bottom.
+    labels = [("PP 134", 134, RED), ("PSOE 116", 116, BLUE), ("VOX 52", 52, GOLD)]
     bx0 = x + 138
     for i, (lab, val, col) in enumerate(labels):
-        yy = y + 52 + i * 20
-        d.rectangle([bx0, yy, bx0 + val * 4, yy + 12], fill=col)
-        d.text((bx0 + val * 4 + 5, yy - 1), lab, font=_F["sans"](10),
+        yy = y + 48 + i * 18
+        d.rectangle([bx0, yy, bx0 + int(val * 0.85), yy + 12], fill=col)
+        d.text((bx0 + int(val * 0.85) + 5, yy - 1), lab, font=_F["sans"](10),
                fill=INK)
 
 
