@@ -61,7 +61,7 @@ def write_bytes(data):
 
 
 def load_fonts():
-    """Load bundled DejaVu fonts; fall back to Pillow's default font."""
+    """Load bundled Liberation Sans fonts; fall back to Pillow's default."""
     from PIL import ImageFont
 
     def f(name, size):
@@ -72,10 +72,8 @@ def load_fonts():
             return ImageFont.load_default(size=size)
 
     return {
-        "serif_b": lambda s: f("DejaVuSerif-Bold.ttf", s),
-        "serif": lambda s: f("DejaVuSerif.ttf", s),
-        "sans_b": lambda s: f("DejaVuSans-Bold.ttf", s),
-        "sans": lambda s: f("DejaVuSans.ttf", s),
+        "sans_b": lambda s: f("LiberationSans-Bold.ttf", s),
+        "sans": lambda s: f("LiberationSans-Regular.ttf", s),
     }
 
 
@@ -206,8 +204,8 @@ def art_hormuz(d, x, y, w, h):
                        (-8, -8), (8, -8), (-8, 8), (8, 8)]:
             d.line([mx, my, mx + dx, my + dy], fill=INK, width=2)
         d.ellipse([mx - 9, my - 9, mx + 9, my + 9], fill=INK)
-    # Missile arc with flame.
-    d.arc([x + 120, y - 6, x + 260, y + 66], start=200, end=330, fill=RED,
+    # Missile arc with flame, kept inside the illustration box.
+    d.arc([x + 120, y + 6, x + 260, y + 66], start=200, end=330, fill=RED,
           width=3)
     d.polygon([(x + 252, y + 18), (x + 262, y + 26), (x + 246, y + 30)],
               fill=RED)
@@ -253,7 +251,7 @@ def draw_lead(d, fonts, x, y, w, h, lead):
     cy = iy + ih + 8
     d.text((x + 10, cy), lead["kicker"], font=fonts["sans_b"](11), fill=RED)
     cy += 16
-    title_font = fit_size(d, fonts, "serif_b", lead["title"], w - 20, 2, 19, 16)
+    title_font = fit_size(d, fonts, "sans_b", lead["title"], w - 20, 2, 19, 16)
     for line in wrap(d, lead["title"], title_font, w - 20):
         d.text((x + 10, cy), line, font=title_font, fill=INK)
         cy += title_font.size + 4
@@ -303,7 +301,7 @@ def draw_page():
 
     # Masthead.
     y = 14
-    draw_center(d, "THE WORLD IN ONE DAY", fonts["serif_b"](44),
+    draw_center(d, "THE WORLD IN ONE DAY", fonts["sans_b"](44),
                 W // 2, y, INK)
     y += 56
     draw_center(d, "SUNDAY, 29 NOVEMBER 2026  -  ONE DAY'S NEWS ON ONE PAGE",
